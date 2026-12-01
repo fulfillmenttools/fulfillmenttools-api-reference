@@ -45153,6 +45153,12 @@ components:
               items:
                 $ref: '#/components/schemas/Sticker'
               type: array
+            subStatuses:
+              description: Calculated sub statuses of this handover job.
+              items:
+                $ref: '#/components/schemas/HandoverJobSubStatusValue'
+              maxItems: 10
+              type: array
             targetTime:
               description: >-
                 The time the handoverjob is expected to be picked up at the
@@ -46318,6 +46324,29 @@ components:
         - WAITING_FOR_INPUT
       type: string
       title: HandoverjobStatus
+    HandoverJobSubStatus:
+      description: >
+        Sub Status of a Handover Job.
+
+        - EXPECTED_LINE_ITEMS_PRESENT: Still has missing expected line items
+        which need transition to regular line items
+
+        - WAITING_FOR_RELEASE: Needs manual release via action
+      enum:
+        - EXPECTED_LINE_ITEMS_PRESENT
+        - WAITING_FOR_RELEASE
+      type: string
+      title: HandoverJobSubStatus
+    HandoverJobSubStatusValue:
+      additionalProperties: false
+      properties:
+        status:
+          $ref: '#/components/schemas/HandoverJobSubStatus'
+      required:
+        - status
+      type: object
+      title: HandoverJobSubStatusValue
+      description: HandoverJobSubStatusValue
     HandoverJobTagConfiguration:
       allOf:
         - $ref: '#/components/schemas/VersionedResource'
