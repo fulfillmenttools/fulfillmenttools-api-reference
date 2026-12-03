@@ -34145,6 +34145,23 @@ components:
         name: CancelationReasons
       title: CancelationReasons
       description: CancelationReasons
+    CanceledItemHistoryLog:
+      properties:
+        titleLocalized:
+          $ref: '#/components/schemas/LocaleString'
+        quantity:
+          type: number
+        tenantArticleId:
+          type: string
+        title:
+          type: string
+      required:
+        - tenantArticleId
+        - title
+        - quantity
+      type: object
+      title: CanceledItemHistoryLog
+      description: CanceledItemHistoryLog
     CancelHandoverjob:
       additionalProperties: false
       deprecated: true
@@ -73555,6 +73572,7 @@ components:
         - ORDER_CREATED_FROM_PROMISE
         - ORDER_MANUAL_REROUTE
         - UNROUTABLE_ITEMS_REROUTE
+        - UNROUTABLE_ITEMS_CANCELED
         - REROUTE_FAILED
         - ORDER_MANUAL_FACILITY_ASSIGNMENT
         - ORDER_TIME_TRIGGERED_REROUTE
@@ -73612,6 +73630,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/RerouteLogPayload'
             - $ref: '#/components/schemas/RerouteLogPayloadBase'
+            - $ref: '#/components/schemas/UnroutableItemsCanceledPayload'
             - $ref: '#/components/schemas/OrderCancellationPayload'
             - $ref: '#/components/schemas/OrderModificationPayloadBase'
             - $ref: '#/components/schemas/ConsumerAddressModifiedLogPayload'
@@ -97659,6 +97678,19 @@ components:
       title: UBSendCarrierConfigurationForUpdate
       type: object
       description: UBSendCarrierConfigurationForUpdate
+    UnroutableItemsCanceledPayload:
+      allOf:
+        - $ref: '#/components/schemas/RerouteLogPayloadBase'
+      properties:
+        canceledItems:
+          description: Items of the canceled routing plan
+          items:
+            $ref: '#/components/schemas/CanceledItemHistoryLog'
+          type: array
+      required:
+        - canceledItems
+      title: UnroutableItemsCanceledPayload
+      description: UnroutableItemsCanceledPayload
     UpcomingTimeTriggeredRerouteWebHookEvent:
       allOf:
         - $ref: '#/components/schemas/WebHookEvent'
