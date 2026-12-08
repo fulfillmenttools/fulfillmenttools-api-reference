@@ -20066,6 +20066,7 @@ paths:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
@@ -45269,6 +45270,8 @@ components:
         - $ref: '#/components/schemas/HandoverJobLineItemUpdateActionParameter'
         - $ref: '#/components/schemas/FinishHandoverJobActionParameter'
         - $ref: '#/components/schemas/ReleaseHandoverJobActionParameter'
+        - $ref: '#/components/schemas/LockHandoverJobActionParameter'
+        - $ref: '#/components/schemas/UnlockHandoverJobActionParameter'
         - $ref: '#/components/schemas/SetHandoverJobToWaitingForInputActionParameter'
         - $ref: '#/components/schemas/HandoverJobReplaceAssignedUsersActionParameter'
         - $ref: '#/components/schemas/HandoverJobSplitLineItemsActionParameter'
@@ -45783,6 +45786,7 @@ components:
             - OBSOLETE
             - CANCELED
             - WAITING_FOR_INPUT
+            - LOCKED
           type: string
         in:
           description: Search by status
@@ -45793,6 +45797,7 @@ components:
               - OBSOLETE
               - CANCELED
               - WAITING_FOR_INPUT
+              - LOCKED
             type: string
           maxItems: 500
           type: array
@@ -45804,6 +45809,7 @@ components:
             - OBSOLETE
             - CANCELED
             - WAITING_FOR_INPUT
+            - LOCKED
           type: string
       title: HandoverJobHandoverjobStatusEnumFilter
       type: object
@@ -46379,12 +46385,14 @@ components:
         - HANDED_OVER: Items have been handed over (completion state)
         - CANCELED: Handover job was canceled
         - OBSOLETE: No longer relevant (terminal state, cannot transition out)
+        - LOCKED: Manually locked. Lock needs to be removed before continuation.
       enum:
         - OPEN
         - HANDED_OVER
         - OBSOLETE
         - CANCELED
         - WAITING_FOR_INPUT
+        - LOCKED
       type: string
       title: HandoverjobStatus
     HandoverJobSubStatus:
@@ -46395,14 +46403,22 @@ components:
         which need transition to regular line items
 
         - WAITING_FOR_RELEASE: Needs manual release via action
+
+        - WAITING_FOR_UNLOCK: Needs manual unlock via action
       enum:
         - EXPECTED_LINE_ITEMS_PRESENT
         - WAITING_FOR_RELEASE
+        - WAITING_FOR_UNLOCK
       type: string
       title: HandoverJobSubStatus
     HandoverJobSubStatusValue:
       additionalProperties: false
       properties:
+        reasonLocalized:
+          $ref: '#/components/schemas/LocaleString'
+        reason:
+          description: Translated reasons
+          type: string
         status:
           $ref: '#/components/schemas/HandoverJobSubStatus'
       required:
@@ -55494,6 +55510,30 @@ components:
         name: Location
       title: Location
       description: Location
+    LockHandoverJobActionEnum:
+      enum:
+        - LOCK_HANDOVER_JOB
+      type: string
+      title: LockHandoverJobActionEnum
+      description: LockHandoverJobActionEnum
+    LockHandoverJobActionParameter:
+      additionalProperties: false
+      description: Action to lock a handover job.
+      properties:
+        reasonLocalized:
+          $ref: '#/components/schemas/LocaleString'
+        name:
+          $ref: '#/components/schemas/LockHandoverJobActionEnum'
+        version:
+          description: Version of the entity to be changed
+          minimum: 0
+          type: integer
+      required:
+        - name
+        - version
+        - reasonLocalized
+      title: LockHandoverJobActionParameter
+      type: object
     LongGoodsDetails:
       properties:
         ldmToWeightFactor:
@@ -69159,6 +69199,7 @@ components:
             - HANDOVERJOB_READ
             - HANDOVERJOB_WRITE
             - HANDOVERJOB_RELEASE
+            - HANDOVERJOB_LOCK
             - PICKJOB_READ
             - PICKJOB_WRITE
             - PICKJOB_REROUTE
@@ -69286,6 +69327,7 @@ components:
             - RESET
             - FORCE_CANCEL
             - UNLOCK
+            - LOCK
             - CANCEL
             - CONSUMER_WRITE
             - CUSTOM_ATTRIBUTES_WRITE
@@ -74240,6 +74282,7 @@ components:
             - OBSOLETE
             - CANCELED
             - WAITING_FOR_INPUT
+            - LOCKED
           type: string
         in:
           description: Search by status
@@ -74250,6 +74293,7 @@ components:
               - OBSOLETE
               - CANCELED
               - WAITING_FOR_INPUT
+              - LOCKED
             type: string
           maxItems: 500
           type: array
@@ -74261,6 +74305,7 @@ components:
             - OBSOLETE
             - CANCELED
             - WAITING_FOR_INPUT
+            - LOCKED
           type: string
       title: ProcessReferencedHandoverJobHandoverjobStatusEnumFilter
       type: object
@@ -80081,6 +80126,7 @@ components:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
@@ -80324,6 +80370,7 @@ components:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
@@ -80558,6 +80605,7 @@ components:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
@@ -80798,6 +80846,7 @@ components:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
@@ -97731,6 +97780,27 @@ components:
       title: UBSendCarrierConfigurationForUpdate
       type: object
       description: UBSendCarrierConfigurationForUpdate
+    UnlockHandoverJobActionEnum:
+      enum:
+        - UNLOCK_HANDOVER_JOB
+      type: string
+      title: UnlockHandoverJobActionEnum
+      description: UnlockHandoverJobActionEnum
+    UnlockHandoverJobActionParameter:
+      additionalProperties: false
+      description: Action to unlock a handover job.
+      properties:
+        name:
+          $ref: '#/components/schemas/UnlockHandoverJobActionEnum'
+        version:
+          description: Version of the entity to be changed
+          minimum: 0
+          type: integer
+      required:
+        - name
+        - version
+      title: UnlockHandoverJobActionParameter
+      type: object
     UnroutableItemsCanceledPayload:
       allOf:
         - $ref: '#/components/schemas/RerouteLogPayloadBase'
@@ -98956,6 +99026,7 @@ components:
               - HANDOVERJOB_READ
               - HANDOVERJOB_WRITE
               - HANDOVERJOB_RELEASE
+              - HANDOVERJOB_LOCK
               - PICKJOB_READ
               - PICKJOB_WRITE
               - PICKJOB_REROUTE
