@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "7d082104-28fa-4e59-92dd-dc3a8a0058d5",
+    "_postman_id": "5f9043ac-c2f0-404f-b4aa-b11ba1ec5b33",
     "name": "fulfillmenttoolsAPI",
     "description": "## Documentation\n\nYou can find the API Documentation under the following links:\n\n- [https://fulfillmenttools.github.io/api-reference-ui](https://fulfillmenttools.github.io/api-reference-ui)\n    \n- [https://docs.fulfillmenttools.com](https://docs.fulfillmenttools.com)\n    \n\n## Support\n\nOC fulfillment GmbH -  \n[api@fulfillmenttools.com](https://mailto:api@fulfillmenttools.com)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -7535,7 +7535,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"name\": \"CONFIRM_PROMISE\",\n    \"version\": 1,\n    \"tenantOrderId\": \"tenantOrderId-of-the-resulting-order\"\n}",
+                  "raw": "{\n    \"name\": \"CONFIRM_PROMISE\",\n    \"version\": 1,    \n    \"lockOrder\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -12357,6 +12357,45 @@
               ]
             },
             {
+              "name": "Bulk Assign Facility To Processes [ALPHA]",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"BULK_ASSIGN_FACILITY\",\n    \"facilityRef\": \"FACILITY-ID\",\n    \"processes\": [\n        {\n            \"processId\": \"PROCESS-ID-1\",\n            \"version\": 1\n        },\n        {\n            \"processId\": \"PROCESS-ID-2\",\n            \"version\": 1\n        }\n    ],\n    \"rerouteDescriptionId\": \"REROUTE-DESCRIPTION-ID\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/processes/actions",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "processes",
+                    "actions"
+                  ]
+                },
+                "description": "https://fulfillmenttools.github.io/fulfillmenttools-api-reference-ui/#post-/api/processes/actions\n\nAssigns up to 15 processes to the same facility. Requires the `PROCESS_REROUTE` and `PROCESS_WRITE` permissions. Returns one result per process: `UPDATED` (facility assignment triggered) or `FAILED` (see `summary`). `rerouteDescriptionId` is optional and applies to all processes.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
               "name": "Get All Processes [DEPRECATED]",
               "request": {
                 "method": "GET",
@@ -12659,6 +12698,45 @@
                   ]
                 },
                 "description": "https://fulfillmenttools.github.io/fulfillmenttools-api-reference-ui/#post-/api/processes/actions\n\nTriggers a reroute for up to 15 processes. Returns one result per process: `UPDATED` (reroute triggered), `UNCHANGED` (a reroute is already in progress for the process) or `FAILED` (see `summary`). `rerouteDescriptionId` is optional and applies to all processes.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Bulk Reroute Unroutable Items of Processes [ALPHA]",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"BULK_REROUTE_UNROUTABLE\",\n    \"processes\": [\n        {\n            \"processId\": \"PROCESS-ID-1\",\n            \"version\": 1\n        },\n        {\n            \"processId\": \"PROCESS-ID-2\",\n            \"version\": 1\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/processes/actions",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "processes",
+                    "actions"
+                  ]
+                },
+                "description": "https://fulfillmenttools.github.io/fulfillmenttools-api-reference-ui/#post-/api/processes/actions\n\nTriggers a new routing attempt for the not routable items of up to 15 processes. Requires `PROCESS_REROUTE`. Returns one result per process: `UPDATED` (routing triggered), `UNCHANGED` (the process has no unroutable items) or `FAILED` (see `summary`).",
                 "auth": {
                   "type": "bearer",
                   "bearer": [
