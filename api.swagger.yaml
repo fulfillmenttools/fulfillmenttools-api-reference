@@ -22234,8 +22234,9 @@ paths:
         href="https://docs.fulfillmenttools.com/documentation/apis/api-versioning-and-lifecycle#lifecycle-overview"
         target="_blank">API release lifecycle documentation</a>.<br /><br
         />Apply a bulk action to multiple processes, such as reroute or
-        assigning a facility. BULK_REROUTE requires PROCESS_REROUTE,
-        BULK_ASSIGN_FACILITY requires PROCESS_REROUTE and PROCESS_WRITE.
+        assigning a facility. BULK_REROUTE and BULK_REROUTE_UNROUTABLE require
+        PROCESS_REROUTE, BULK_ASSIGN_FACILITY requires PROCESS_REROUTE and
+        PROCESS_WRITE.
       operationId: bulkProcessesAction
       requestBody:
         content:
@@ -33800,6 +33801,7 @@ components:
       oneOf:
         - $ref: '#/components/schemas/BulkProcessRerouteActionParameter'
         - $ref: '#/components/schemas/BulkProcessAssignFacilityActionParameter'
+        - $ref: '#/components/schemas/BulkProcessRerouteUnroutableActionParameter'
       title: BulkProcessActionsParameter
       description: BulkProcessActionsParameter
     BulkProcessAssignFacilityActionParameter:
@@ -33848,6 +33850,26 @@ components:
         - processes
       title: BulkProcessRerouteActionParameter
       type: object
+    BulkProcessRerouteUnroutableActionParameter:
+      description: >-
+        Action to trigger a new routing attempt for the not routable items of
+        processes.
+      properties:
+        name:
+          enum:
+            - BULK_REROUTE_UNROUTABLE
+          type: string
+        processes:
+          items:
+            $ref: '#/components/schemas/BulkRerouteUnroutableProcessParameter'
+          maxItems: 15
+          minItems: 1
+          type: array
+      required:
+        - name
+        - processes
+      title: BulkProcessRerouteUnroutableActionParameter
+      type: object
     BulkPromiseOrderParameter:
       properties:
         orderId:
@@ -33876,6 +33898,20 @@ components:
       type: object
       title: BulkRerouteProcessParameter
       description: BulkRerouteProcessParameter
+    BulkRerouteUnroutableProcessParameter:
+      properties:
+        processId:
+          type: string
+        version:
+          description: Version of the entity to be changed
+          minimum: 0
+          type: integer
+      required:
+        - processId
+        - version
+      type: object
+      title: BulkRerouteUnroutableProcessParameter
+      description: BulkRerouteUnroutableProcessParameter
     BulkUnlockOrderParameter:
       properties:
         orderId:
