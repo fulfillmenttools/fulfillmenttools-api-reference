@@ -76462,6 +76462,14 @@ components:
         - $ref: '#/components/schemas/AbstractOrderActionsParameter'
       description: Action to confirm a promise.
       properties:
+        lockOrder:
+          default: false
+          description: >-
+            If true, the confirmed promise results in an order in status LOCKED
+            instead of OPEN. The order keeps the promised result and does not
+            start routing or fulfillment until it is released via the UNLOCK
+            action.
+          type: boolean
         name:
           enum:
             - CONFIRM_PROMISE
@@ -81298,6 +81306,7 @@ components:
             - ORDER_MODIFIED
             - TIME_TRIGGERED_INACTIVITY_REROUTE
             - FALLBACK_REROUTE
+            - ROUTING_PLAN_CANCELED
           type: string
         created:
           description: Creation date of this routing journal entry
