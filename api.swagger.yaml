@@ -31247,6 +31247,31 @@ components:
       type: object
       xml:
         name: AddLineItemToPackingTargetContainer
+    AddRecordableAttributesToProductAction:
+      properties:
+        name:
+          description: The name of the action
+          enum:
+            - ADD_RECORDABLE_ATTRIBUTES
+          type: string
+        recordableAttributes:
+          description: Recordable attributes to append to the product
+          items:
+            $ref: '#/components/schemas/RecordableAttributeForCreation'
+          maxItems: 50
+          minItems: 1
+          type: array
+        version:
+          description: Version number of this product
+          example: 1
+          type: number
+      required:
+        - name
+        - version
+        - recordableAttributes
+      title: AddRecordableAttributesToProductAction
+      type: object
+      description: AddRecordableAttributesToProductAction
     AddRefuseReasonParameter:
       additionalProperties: false
       properties:
@@ -78328,6 +78353,34 @@ components:
       title: RemovePickJobFromPickRun
       xml:
         name: RemovePickJobFromPickRun
+    RemoveRecordableAttributesFromProductAction:
+      properties:
+        name:
+          description: The name of the action
+          enum:
+            - REMOVE_RECORDABLE_ATTRIBUTES
+          type: string
+        recordableAttributeIds:
+          description: Ids of the recordable attributes to remove from the product
+          example:
+            - 17ebfdfb-e1b4-4913-9962-3aef2b49f16f
+          items:
+            type: string
+          maxItems: 50
+          minItems: 1
+          type: array
+          uniqueItems: true
+        version:
+          description: Version number of this product
+          example: 1
+          type: number
+      required:
+        - name
+        - version
+        - recordableAttributeIds
+      title: RemoveRecordableAttributesFromProductAction
+      type: object
+      description: RemoveRecordableAttributesFromProductAction
     RemoveServiceDataAvailableLineItemsActionParameter:
       properties:
         name:
