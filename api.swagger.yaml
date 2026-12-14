@@ -72276,13 +72276,16 @@ components:
     PickRunUpdateRecordableAttributesActionParameter:
       additionalProperties: false
       description: >-
-        Action to record recordable attribute values on an IN_PROGRESS multi
-        order pick run. The values are written to the pick jobs right away.
-        Batch pick runs are rejected. Unique values are checked one pick job at
-        a time, so swapping values between two pick jobs in one call fails as
-        not unique. Clear one of the values in a separate call first. Canceling
-        the run restores the values from before the run the same way, so after
-        such a swap, clear the swapped values before canceling.
+        Action to record recordable attribute values on an IN_PROGRESS pick run.
+        The values are written to the pick jobs right away. In batch pick runs,
+        only lines that belong to one pick job can be recorded (lines with a
+        unique value such as a serial number, and lines with a measurement
+        unit); values on lines that combine several pick jobs are rejected.
+        Unique values are checked one pick job at a time, so swapping values
+        between two pick jobs in one call fails as not unique. Clear one of the
+        values in a separate call first. Canceling the run restores the values
+        from before the run the same way, so after such a swap, clear the
+        swapped values before canceling.
       properties:
         name:
           $ref: '#/components/schemas/PickRunUpdateRecordableAttributesActionEnum'
