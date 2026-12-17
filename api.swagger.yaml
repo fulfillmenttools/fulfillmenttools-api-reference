@@ -25119,6 +25119,52 @@ paths:
       tags:
         - Routing strategies
   /api/routing/strategies/{strategyId}:
+    delete:
+      description: >-
+        Deletes an inactive routing strategy. The active routing strategy cannot
+        be deleted.
+      operationId: deleteRoutingStrategy
+      parameters:
+        - description: ID of the routing strategy you wish to delete
+          in: path
+          name: strategyId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The routing strategy was deleted.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Your user is not allowed to operate against this API instance
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: >-
+            Your user, although recognized, is not authorized to use this
+            endpoint
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: The routing strategy does not exist
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: The routing strategy is active and cannot be deleted
+      summary: Delete routing strategy
+      x-fft-permissions:
+        - ROUTING_CONFIG_WRITE
+      tags:
+        - Routing strategies
     get:
       description: Returns the routing strategy.
       operationId: getRoutingStrategy
@@ -38286,6 +38332,26 @@ components:
         - SHIP_TO_CUSTOMER
       type: string
       title: DeliveryTarget
+    DesignatedRoutingDecision:
+      additionalProperties: false
+      anyOf:
+        - required:
+            - facilityRef
+        - required:
+            - tenantFacilityId
+      description: >-
+        The routing decision a connected system has already made. The order is
+        assigned to this facility without routing; only the carrier is chosen by
+        the routing strategy. Only available for advanced order routing.
+      properties:
+        facilityRef:
+          description: Reference to the facility that fulfills the order.
+          type: string
+        tenantFacilityId:
+          description: Tenant reference to the facility that fulfills the order.
+          type: string
+      type: object
+      title: DesignatedRoutingDecision
     DhlTrackingLocation:
       additionalProperties: false
       description: Location information provided by DHL
@@ -61166,6 +61232,8 @@ components:
           type: array
         deliveryPreferences:
           $ref: '#/components/schemas/DeliveryPreferences'
+        designatedRoutingDecision:
+          $ref: '#/components/schemas/DesignatedRoutingDecision'
         orderDate:
           description: The date this order was created at the supplying system.
           example: 2020-02-03T08:45:50.525Z
@@ -71022,6 +71090,11 @@ components:
       description: PickJobSplitLineItemsActionEnum
     PickJobSplitLineItemsActionParameter:
       additionalProperties: false
+      description: >-
+        Splits pick line items. What is not listed stays on the original line:
+        the rest of its quantity and as many of its picks as fit into that
+        quantity. If the original and newly split lines together have fewer
+        picks than the line had prior to the split, the split is rejected.
       properties:
         name:
           $ref: '#/components/schemas/PickJobSplitLineItemsActionEnum'
@@ -71041,7 +71114,6 @@ components:
         - splitLineItemsInfo
       title: PickJobSplitLineItemsActionParameter
       type: object
-      description: PickJobSplitLineItemsActionParameter
     PickJobSplitLineItemsInfo:
       additionalProperties: false
       properties:
@@ -71049,7 +71121,10 @@ components:
           description: references the id of the pickLineItem of a pickJob
           type: string
         picked:
-          description: The amount of articles that were picked for this line item.
+          description: >-
+            The amount of articles of the new line item that were picked. The
+            original line keeps the remaining picks, but at most as many as its
+            remaining quantity. The split is rejected if picks would be lost.
           example: 20
           format: int64
           minimum: 0
@@ -76938,6 +77013,8 @@ components:
           type: array
         deliveryPreferences:
           $ref: '#/components/schemas/DeliveryPreferences'
+        designatedRoutingDecision:
+          $ref: '#/components/schemas/DesignatedRoutingDecision'
         orderDate:
           description: The date this order was created at the supplying system.
           example: 2020-02-03T08:45:50.525Z
@@ -81790,6 +81867,7 @@ components:
             - TIME_TRIGGERED_INACTIVITY_REROUTE
             - FALLBACK_REROUTE
             - ROUTING_PLAN_CANCELED
+            - DESIGNATED_ROUTING
           type: string
         created:
           description: Creation date of this routing journal entry
@@ -82022,6 +82100,7 @@ components:
             - MANUAL_ASSIGNMENT
             - PROCESS_MANUALASSIGNMENT
             - REACTIVATION
+            - DESIGNATED_ROUTING
           type: string
         sourcingOptionTransferRef:
           description: The id of the sourcing option transfer this plan sends on.
