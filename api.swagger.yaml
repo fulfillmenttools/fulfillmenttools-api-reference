@@ -31259,7 +31259,7 @@ components:
           description: Recordable attributes to append to the product
           items:
             $ref: '#/components/schemas/RecordableAttributeForCreation'
-          maxItems: 50
+          maxItems: 40
           minItems: 1
           type: array
         version:
@@ -76054,6 +76054,103 @@ components:
       title: Product
       type: object
       description: Product
+    ProductBulkOperationError:
+      properties:
+        message:
+          description: Description of the error
+          type: string
+        type:
+          description: Type of the error
+          enum:
+            - VALIDATION
+            - ALREADY_EXISTS
+            - NOT_FOUND
+            - VERSION_CONFLICT
+          type: string
+      required:
+        - type
+        - message
+      title: ProductBulkOperationError
+      type: object
+      description: ProductBulkOperationError
+    ProductBulkOperationResult:
+      properties:
+        error:
+          allOf:
+            - $ref: '#/components/schemas/ProductBulkOperationError'
+          description: Why the operation failed
+        product:
+          allOf:
+            - $ref: '#/components/schemas/Product'
+          description: The stored product. Not present if the request was not written.
+        status:
+          description: Outcome of the operation
+          enum:
+            - FAILED
+            - UPDATED
+            - CREATED
+            - UNCHANGED
+          type: string
+      required:
+        - status
+      title: ProductBulkOperationResult
+      type: object
+      description: ProductBulkOperationResult
+    ProductBulkOperations:
+      properties:
+        operations:
+          description: >-
+            Products to create or replace, matched by tenantArticleId. If any
+            operation fails, no product is written.
+          items:
+            $ref: '#/components/schemas/ProductForReplacement'
+          maxItems: 25
+          minItems: 1
+          type: array
+      required:
+        - operations
+      title: ProductBulkOperations
+      type: object
+      description: ProductBulkOperations
+    ProductBulkOperationsResponse:
+      properties:
+        details:
+          description: Result per operation, in request order
+          items:
+            $ref: '#/components/schemas/ProductBulkOperationResult'
+          maxItems: 25
+          type: array
+        summary:
+          allOf:
+            - $ref: '#/components/schemas/ProductBulkOperationsSummary'
+          description: Summary of the bulk operation
+      required:
+        - summary
+        - details
+      title: ProductBulkOperationsResponse
+      type: object
+      description: ProductBulkOperationsResponse
+    ProductBulkOperationsSummary:
+      properties:
+        created:
+          description: Number of products created
+          example: 42
+          type: integer
+        unchanged:
+          description: Number of products not written
+          example: 42
+          type: integer
+        updated:
+          description: Number of products updated
+          example: 2026-06-17T12:00:00.000Z
+          type: integer
+      required:
+        - created
+        - updated
+        - unchanged
+      title: ProductBulkOperationsSummary
+      type: object
+      description: ProductBulkOperationsSummary
     ProductForCreation:
       properties:
         titleLocalized:
@@ -76066,7 +76163,7 @@ components:
           description: Attributes of this product
           items:
             $ref: '#/components/schemas/ArticleAttributeItem'
-          maxItems: 500
+          maxItems: 40
           type: array
         categoryRefs:
           description: References to the categories this product belongs to
@@ -76075,7 +76172,7 @@ components:
             - 0190d6e8-9a1b-7c2d-8e3f-5a7b9c1d3e5f
           items:
             type: string
-          maxItems: 500
+          maxItems: 10
           type: array
         customAttributes:
           description: >-
@@ -76099,13 +76196,13 @@ components:
             fulfillment processes
           items:
             $ref: '#/components/schemas/RecordableAttributeForCreation'
-          maxItems: 50
+          maxItems: 40
           type: array
         scannableCodes:
           description: Codes (e.g. EAN, GTIN) under which this product can be scanned
           items:
             type: string
-          maxItems: 500
+          maxItems: 50
           type: array
         tenantArticleId:
           description: >-
@@ -76129,7 +76226,7 @@ components:
           description: Tags of this product
           items:
             $ref: '#/components/schemas/TagReference'
-          maxItems: 500
+          maxItems: 50
           type: array
       required:
         - tenantArticleId
@@ -76138,6 +76235,98 @@ components:
       title: ProductForCreation
       type: object
       description: ProductForCreation
+    ProductForReplacement:
+      properties:
+        titleLocalized:
+          allOf:
+            - $ref: '#/components/schemas/LocaleString'
+          description: >-
+            The translations for the title of the product. At least one
+            translation is required.
+        attributes:
+          description: Attributes of this product
+          items:
+            $ref: '#/components/schemas/ArticleAttributeItem'
+          maxItems: 40
+          type: array
+        categoryRefs:
+          description: References to the categories this product belongs to
+          example:
+            - 0190d6e8-8c3a-7f1b-9d2e-4a6b8c0d1e2f
+            - 0190d6e8-9a1b-7c2d-8e3f-5a7b9c1d3e5f
+          items:
+            type: string
+          maxItems: 10
+          type: array
+        customAttributes:
+          description: >-
+            Custom attributes of this product. Not used within fulfillment
+            processes.
+          nullable: true
+          type: object
+        imageUrl:
+          description: >-
+            A web link to a picture of this product. Ensure that no
+            authentication is needed to fetch the image.
+          example: https://example.com/resource
+          type: string
+        measurementUnitKey:
+          description: Key of the measurement unit in which this product is measured
+          minLength: 1
+          type: string
+        recordableAttributes:
+          description: >-
+            All recordable attributes of this product. An attribute with an id
+            replaces the stored attribute with that id, an attribute without id
+            is added, stored attributes not listed are removed.
+          items:
+            $ref: '#/components/schemas/RecordableAttributeForReplacement'
+          maxItems: 40
+          type: array
+        scannableCodes:
+          description: Codes (e.g. EAN, GTIN) under which this product can be scanned
+          items:
+            type: string
+          maxItems: 50
+          type: array
+        tenantArticleId:
+          description: >-
+            Tenant-specific product identifier. Unique across all products.
+            Cannot be changed after creation.
+          example: zelt_a
+          minLength: 1
+          type: string
+        traits:
+          description: Traits describing which processes the product takes part in
+          items:
+            enum:
+              - ROUTABLE
+              - PICKABLE
+              - RETURNABLE
+              - CHARGEABLE
+            type: string
+          maxItems: 10
+          type: array
+        version:
+          description: >-
+            Version of the stored product to replace. Leave empty to create a
+            new product, provide it to fully replace the existing product with
+            the same tenantArticleId.
+          example: 1
+          type: number
+        tags:
+          description: Tags of this product
+          items:
+            $ref: '#/components/schemas/TagReference'
+          maxItems: 50
+          type: array
+      required:
+        - tenantArticleId
+        - titleLocalized
+        - traits
+      title: ProductForReplacement
+      type: object
+      description: ProductForReplacement
     ProductForUpdate:
       properties:
         titleLocalized:
@@ -76150,7 +76339,7 @@ components:
           description: Attributes of this product
           items:
             $ref: '#/components/schemas/ArticleAttributeItem'
-          maxItems: 500
+          maxItems: 40
           type: array
         categoryRefs:
           description: References to the categories this product belongs to
@@ -76159,7 +76348,7 @@ components:
             - 0190d6e8-9a1b-7c2d-8e3f-5a7b9c1d3e5f
           items:
             type: string
-          maxItems: 500
+          maxItems: 10
           type: array
         customAttributes:
           description: >-
@@ -76184,13 +76373,13 @@ components:
             unchanged.
           items:
             $ref: '#/components/schemas/RecordableAttributeForUpdate'
-          maxItems: 100
+          maxItems: 40
           type: array
         scannableCodes:
           description: Codes (e.g. EAN, GTIN) under which this product can be scanned
           items:
             type: string
-          maxItems: 500
+          maxItems: 50
           type: array
         traits:
           description: Traits describing which processes the product takes part in
@@ -76211,7 +76400,7 @@ components:
           description: Tags of this product
           items:
             $ref: '#/components/schemas/TagReference'
-          maxItems: 500
+          maxItems: 50
           type: array
       required:
         - version
@@ -77597,6 +77786,50 @@ components:
       title: RecordableAttributeForCreation
       type: object
       description: RecordableAttributeForCreation
+    RecordableAttributeForReplacement:
+      properties:
+        keyLocalized:
+          $ref: '#/components/schemas/LocaleString'
+        group:
+          description: The group of the attribute
+          example: general
+          minLength: 1
+          nullable: true
+          type: string
+        id:
+          description: >-
+            Id of the stored recordable attribute to replace. Only allowed when
+            replacing an existing product. Without it, the stored recordable
+            attribute with the same name in at least one locale or the same
+            validation key is replaced and keeps its id. If there is none, a new
+            one is added.
+          example: 0190d6e8-8c3a-7f1b-9d2e-4a6b8c0d1e2f
+          minLength: 1
+          type: string
+        recordingRule:
+          description: Indicates whether the value has to be recorded or not
+          enum:
+            - OPTIONAL
+            - MANDATORY
+          example: MANDATORY
+          type: string
+        validations:
+          items:
+            $ref: '#/components/schemas/RecordableAttributeValidation'
+          maxItems: 1
+          minItems: 0
+          type: array
+        value:
+          description: The value of the attribute
+          example: Germany
+          nullable: true
+          type: string
+      required:
+        - keyLocalized
+        - recordingRule
+      title: RecordableAttributeForReplacement
+      type: object
+      description: RecordableAttributeForReplacement
     RecordableAttributeForUpdate:
       additionalProperties: false
       properties:
@@ -78418,7 +78651,7 @@ components:
             - 17ebfdfb-e1b4-4913-9962-3aef2b49f16f
           items:
             type: string
-          maxItems: 50
+          maxItems: 40
           minItems: 1
           type: array
           uniqueItems: true
