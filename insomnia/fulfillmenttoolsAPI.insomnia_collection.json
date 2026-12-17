@@ -5362,7 +5362,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"key\": \"Meter\",\n    \"nameLocalized\": { \"de_DE\": \"Meter\", \"ru_RU\": \"Метр\" },\n    \"abbreviationLocalized\": { \"de_DE\": \"mD\", \"ru_RU\": \"mR\" },\n    \"requiresMeasurement\": true\n}",
+                  "raw": "{\n    \"key\": \"Meter\",\n    \"nameLocalized\": { \"de_DE\": \"Meter\", \"ru_RU\": \"Метр\" },\n    \"abbreviationLocalized\": { \"de_DE\": \"mD\", \"ru_RU\": \"mR\" },\n    \"requiresMeasurement\": true,\n    \"baseUnitKey\": \"Meter\",\n    \"factorNumerator\": 1,\n    \"factorDenominator\": 1,\n    \"decimalPlaces\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5405,6 +5405,14 @@
                   "path": [
                     "api",
                     "measurementunits"
+                  ],
+                  "query": [
+                    {
+                      "key": "baseUnitKey",
+                      "value": "Meter",
+                      "description": "Only measurement units of the group with this base unit key, including the base unit itself.",
+                      "disabled": true
+                    }
                   ]
                 },
                 "auth": {
@@ -5497,7 +5505,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n      \"key\": \"Meterrr\",\n      \"nameLocalized\": { \"de_DE\": \"Meter\", \"ru_RU\": \"Метр\" },\n      \"abbreviationLocalized\": { \"de_DE\": \"mD\", \"ru_RU\": \"mR\" },\n      \"requiresMeasurement\": true,\n      \"id\": \"PUT-IN-YOUR-MEASUREMENTUNIT-ID\",\n      \"version\": 1\n    }",
+                  "raw": "{\n      \"key\": \"Meterrr\",\n      \"nameLocalized\": { \"de_DE\": \"Meter\", \"ru_RU\": \"Метр\" },\n      \"abbreviationLocalized\": { \"de_DE\": \"mD\", \"ru_RU\": \"mR\" },\n      \"requiresMeasurement\": true,\n      \"baseUnitKey\": \"Meterrr\",\n      \"factorNumerator\": 1,\n      \"factorDenominator\": 1,\n      \"decimalPlaces\": 0,\n      \"id\": \"PUT-IN-YOUR-MEASUREMENTUNIT-ID\",\n      \"version\": 1\n    }",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -21569,6 +21577,180 @@
                   "response": []
                 }
               ]
+            },
+            {
+              "name": "Pickup Services",
+              "item": [
+                {
+                  "name": "Get PickupServices [ALPHA]",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{host}}/api/pickupservices?size=25",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "pickupservices"
+                      ],
+                      "query": [
+                        {
+                          "key": "size",
+                          "value": "25",
+                          "description": "number of entities to show (Default 25)"
+                        },
+                        {
+                          "key": "startAfterId",
+                          "value": "",
+                          "description": "all entities after given Id",
+                          "disabled": true
+                        },
+                        {
+                          "key": "active",
+                          "value": "true",
+                          "description": "true | false",
+                          "disabled": true
+                        },
+                        {
+                          "key": "facilityRef",
+                          "value": "PUT-IN-YOUR-FACILITY-ID",
+                          "description": "Filter by facility reference. Matches pickupServices whose context contains a FACILITY entry with this value.",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{authToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get PickupService By ID [ALPHA]",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{host}}/api/pickupservices/{{id}}",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "pickupservices",
+                        "{{id}}"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "PUT-IN-YOUR-PICKUPSERVICE-ID"
+                        }
+                      ]
+                    },
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{authToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Create PickupService [ALPHA]",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"type\": \"ID_CHECK\",\n    \"active\": true,\n    \"nameLocalized\": {\n        \"de_DE\": \"Ausweiskontrolle\",\n        \"en_US\": \"ID check\"\n    },\n    \"descriptionLocalized\": {\n        \"de_DE\": \"Der Ausweis der abholenden Person wird bei der Übergabe geprüft.\",\n        \"en_US\": \"The ID of the person collecting the order is checked on handover.\"\n    },\n    \"context\": [\n        {\n            \"type\": \"FACILITY\",\n            \"values\": [\n                \"PUT-IN-YOUR-FACILITY-ID\"\n            ]\n        }\n    ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/api/pickupservices",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "pickupservices"
+                      ]
+                    },
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{authToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update PickupService [ALPHA]",
+                  "request": {
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"version\": 1,\n    \"active\": false,\n    \"nameLocalized\": {\n        \"de_DE\": \"Unterschrift\",\n        \"en_US\": \"Signature\"\n    },\n    \"descriptionLocalized\": {\n        \"de_DE\": \"Die abholende Person unterschreibt bei der Übergabe.\",\n        \"en_US\": \"The person collecting the order signs on handover.\"\n    },\n    \"context\": [\n        {\n            \"type\": \"FACILITY\",\n            \"values\": [\n                \"PUT-IN-YOUR-FACILITY-ID\"\n            ]\n        },\n        {\n            \"type\": \"FACILITY_GROUP\",\n            \"values\": [\n                \"PUT-IN-YOUR-FACILITY-GROUP-ID\"\n            ]\n        }\n    ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/api/pickupservices/{{id}}",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "pickupservices",
+                        "{{id}}"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "PUT-IN-YOUR-PICKUPSERVICE-ID"
+                        }
+                      ]
+                    },
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{authToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
             }
           ]
         },
@@ -28835,7 +29017,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"itemReturnJobVersion\": 2,\n  \"itemReturnForCreation\": {\n    \"returnFacilityRef\": \"SOME-FACILITY-REF\",\n    \"tenantOrderId\": \"SOME-ID\",\n    \"status\": \"OPEN\",\n    \"scannableCodes\": [\n      \"ScannableCodeItemReturn1\",\n      \"ScannableCodeItemReturn2\"\n    ],\n    \"returnedLineItems\": [\n      {\n        \"tenantArticleId\": \"93f32dd8-99a8-4f61-899b-2b9924485609\",\n        \"scannedCodes\": [\n          \"LineItemCode1\",\n          \"LineItemCode2\"\n        ],\n        \"status\": \"OPEN\",\n        \"reasons\": [\n          {\n            \"reasonLocalized\" : {\n              \"de_DE\": \"Wrong Size\"\n            },\n            \"comment\": \"Just a Comment\"\n          }\n        ]\n      },\n      {\n        \"tenantArticleId\": \"93f32dd8-99a8-4f61-899b-2b9924485609\",\n        \"scannedCodes\": [\n          \"LineItemCode1\",\n          \"LineItemCode2\"\n        ],\n        \"status\": \"OPEN\",\n        \"reasons\": [\n          {\n            \"reasonLocalized\" : {\n              \"de_DE\": \"Wrong Size\"\n            },\n            \"comment\": \"Just a Comment\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n",
+                  "raw": "{\n  \"itemReturnJobVersion\": 2,\n  \"itemReturnForCreation\": {\n    \"returnFacilityRef\": \"SOME-FACILITY-REF\",\n    \"shortId\": \"SOME-SHORT-ID\",\n    \"tenantOrderId\": \"SOME-ID\",\n    \"status\": \"OPEN\",\n    \"scannableCodes\": [\n      \"ScannableCodeItemReturn1\",\n      \"ScannableCodeItemReturn2\"\n    ],\n    \"returnedLineItems\": [\n      {\n        \"tenantArticleId\": \"93f32dd8-99a8-4f61-899b-2b9924485609\",\n        \"scannedCodes\": [\n          \"LineItemCode1\",\n          \"LineItemCode2\"\n        ],\n        \"status\": \"OPEN\",\n        \"reasons\": [\n          {\n            \"reasonLocalized\" : {\n              \"de_DE\": \"Wrong Size\"\n            },\n            \"comment\": \"Just a Comment\"\n          }\n        ]\n      },\n      {\n        \"tenantArticleId\": \"93f32dd8-99a8-4f61-899b-2b9924485609\",\n        \"scannedCodes\": [\n          \"LineItemCode1\",\n          \"LineItemCode2\"\n        ],\n        \"status\": \"OPEN\",\n        \"reasons\": [\n          {\n            \"reasonLocalized\" : {\n              \"de_DE\": \"Wrong Size\"\n            },\n            \"comment\": \"Just a Comment\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n",
                   "options": {
                     "raw": {
                       "language": "json"
