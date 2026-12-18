@@ -3087,6 +3087,370 @@
           "description": "You can find the API Documentation of facilities here: https://fulfillmenttools.github.io/api-reference-ui/#/Facilities"
         },
         {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Create Product [BETA]",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"tenantArticleId\": \"tent_3x3\",\n    \"titleLocalized\": {\n        \"de_DE\": \"Zelt 3x3 m\",\n        \"en_US\": \"Tent 3x3 m\"\n    },\n    \"traits\": [\n        \"ROUTABLE\",\n        \"PICKABLE\",\n        \"RETURNABLE\",\n        \"CHARGEABLE\"\n    ],\n    \"imageUrl\": \"https://example.com/tent_3x3.png\",\n    \"scannableCodes\": [\n        \"4006381333931\"\n    ],\n    \"attributes\": [\n        {\n            \"category\": \"descriptive\",\n            \"key\": \"color\",\n            \"value\": \"green\"\n        }\n    ],\n    \"recordableAttributes\": [\n        {\n            \"keyLocalized\": {\n                \"de_DE\": \"Seriennummer\",\n                \"en_US\": \"Serial number\"\n            },\n            \"recordingRule\": \"MANDATORY\"\n        }\n    ],\n    \"customAttributes\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/products",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "The tenantArticleId must be unique and cannot be changed afterwards."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Products [BETA]",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/api/products?size=25",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "size",
+                      "value": "25",
+                      "description": "Number of entities to show"
+                    },
+                    {
+                      "key": "startAfterId",
+                      "value": "",
+                      "description": "The ID of the last item from the previous page",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tenantArticleId",
+                      "value": "tent_3x3",
+                      "description": "Only return the product with this tenantArticleId",
+                      "disabled": true
+                    },
+                    {
+                      "key": "trait",
+                      "value": "PICKABLE",
+                      "description": "Only return products having this trait",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Product [BETA]",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/api/products/:productId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    ":productId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productId",
+                      "value": "",
+                      "description": "Either the entity id or `urn:fft:product:tenantArticleId:<value>`"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Product [BETA]",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"version\": 1,\n    \"titleLocalized\": {\n        \"de_DE\": \"Zelt 3x3 m, grün\",\n        \"en_US\": \"Tent 3x3 m, green\"\n    },\n    \"traits\": [\n        \"ROUTABLE\",\n        \"PICKABLE\"\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/products/:productId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    ":productId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productId",
+                      "value": "",
+                      "description": "Either the entity id or `urn:fft:product:tenantArticleId:<value>`"
+                    }
+                  ]
+                },
+                "description": "Omitted fields retain their current value. The tenantArticleId cannot be changed."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Product [BETA]",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/api/products/:productId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    ":productId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productId",
+                      "value": "",
+                      "description": "Either the entity id or `urn:fft:product:tenantArticleId:<value>`"
+                    }
+                  ]
+                },
+                "description": "Returns 409 while the product is the source product of a product relation."
+              },
+              "response": []
+            },
+            {
+              "name": "Product Actions",
+              "item": [
+                {
+                  "name": "Add Recordable Attributes to Product [BETA]",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"ADD_RECORDABLE_ATTRIBUTES\",\n    \"version\": 1,\n    \"recordableAttributes\": [\n        {\n            \"keyLocalized\": {\n                \"de_DE\": \"Charge\",\n                \"en_US\": \"Batch\"\n            },\n            \"recordingRule\": \"OPTIONAL\"\n        }\n    ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/api/products/:productId/actions",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products",
+                        ":productId",
+                        "actions"
+                      ],
+                      "variable": [
+                        {
+                          "key": "productId",
+                          "value": "",
+                          "description": "Either the entity id or `urn:fft:product:tenantArticleId:<value>`"
+                        }
+                      ]
+                    },
+                    "description": "Appends recordable attributes with server-generated ids. Existing jobs are not changed."
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Remove Recordable Attributes from Product [BETA]",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"REMOVE_RECORDABLE_ATTRIBUTES\",\n    \"version\": 2,\n    \"recordableAttributeIds\": [\n        \"17ebfdfb-e1b4-4913-9962-3aef2b49f16f\"\n    ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/api/products/:productId/actions",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products",
+                        ":productId",
+                        "actions"
+                      ],
+                      "variable": [
+                        {
+                          "key": "productId",
+                          "value": "",
+                          "description": "Either the entity id or `urn:fft:product:tenantArticleId:<value>`"
+                        }
+                      ]
+                    },
+                    "description": "Removes recordable attributes by their ids; every id must exist on the product. Existing jobs are not changed."
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Product Relations",
+          "item": [
+            {
+              "name": "Create Product Relation [BETA]",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"tenantArticleId\": \"camping_set\",\n    \"type\": \"BILL_OF_MATERIAL\",\n    \"variants\": [\n        {\n            \"priority\": 1,\n            \"products\": [\n                {\n                    \"tenantArticleId\": \"tent_3x3\",\n                    \"quantity\": 1\n                },\n                {\n                    \"tenantArticleId\": \"tent_peg\",\n                    \"quantity\": 12\n                }\n            ]\n        },\n        {\n            \"priority\": 0,\n            \"context\": [\n                {\n                    \"type\": \"FACILITY\",\n                    \"values\": [\n                        \"<facilityId>\"\n                    ]\n                }\n            ],\n            \"products\": [\n                {\n                    \"tenantArticleId\": \"tent_3x3\",\n                    \"quantity\": 1\n                },\n                {\n                    \"tenantArticleId\": \"tent_peg\",\n                    \"quantity\": 16\n                }\n            ]\n        }\n    ],\n    \"customAttributes\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/productrelations",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "productrelations"
+                  ]
+                },
+                "description": "A bill of material: the source product (tenantArticleId) is assembled from the products of the matching variant. If several variants match, the one with the lowest priority applies; the variant without context is the default.\n\n- The source product must not have stock or listings of its own.\n- Nested bills of material are not supported.\n- At most one variant without context; priorities must be unique."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Product Relation [BETA]",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/api/productrelations/:productRelationId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "productrelations",
+                    ":productRelationId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productRelationId",
+                      "value": "",
+                      "description": "The id of the product relation"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Product Relation [BETA]",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"version\": 1,\n    \"variants\": [\n        {\n            \"priority\": 1,\n            \"products\": [\n                {\n                    \"tenantArticleId\": \"tent_3x3\",\n                    \"quantity\": 1\n                },\n                {\n                    \"tenantArticleId\": \"tent_peg\",\n                    \"quantity\": 12\n                }\n            ]\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/api/productrelations/:productRelationId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "productrelations",
+                    ":productRelationId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productRelationId",
+                      "value": "",
+                      "description": "The id of the product relation"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Product Relation [BETA]",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/api/productrelations/:productRelationId",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "api",
+                    "productrelations",
+                    ":productRelationId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productRelationId",
+                      "value": "",
+                      "description": "The id of the product relation"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "Facility Groups",
           "item": [
             {
