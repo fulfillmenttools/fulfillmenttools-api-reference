@@ -45956,6 +45956,8 @@ components:
         - $ref: '#/components/schemas/LockHandoverJobActionParameter'
         - $ref: '#/components/schemas/UnlockHandoverJobActionParameter'
         - $ref: '#/components/schemas/UpdateHandoverJobPricingActionParameter'
+        - $ref: >-
+            #/components/schemas/UpdateHandoverJobLineItemCustomAttributesActionParameter
         - $ref: '#/components/schemas/SetHandoverJobToWaitingForInputActionParameter'
         - $ref: '#/components/schemas/HandoverJobReplaceAssignedUsersActionParameter'
         - $ref: '#/components/schemas/HandoverJobSplitLineItemsActionParameter'
@@ -46546,6 +46548,25 @@ components:
       title: HandoverJobLineItemBasePriceUpdate
       type: object
       description: HandoverJobLineItemBasePriceUpdate
+    HandoverJobLineItemCustomAttributesUpdate:
+      additionalProperties: false
+      properties:
+        customAttributes:
+          description: >-
+            The new customAttributes of the line item. Replaces the existing
+            customAttributes completely.
+          type: object
+        lineItemId:
+          description: >-
+            ID of the line item in handoverJobLineItems or
+            additionalHandoverJobLineItems
+          type: string
+      required:
+        - lineItemId
+        - customAttributes
+      title: HandoverJobLineItemCustomAttributesUpdate
+      type: object
+      description: HandoverJobLineItemCustomAttributesUpdate
     HandoverJobLineItemDiscountUpdate:
       additionalProperties: false
       description: >-
@@ -99289,6 +99310,40 @@ components:
         - version
         - gdprCleanupDate
       title: UpdateGdprCleanupDateActionParameter
+    UpdateHandoverJobLineItemCustomAttributesActionEnum:
+      enum:
+        - UPDATE_HANDOVER_JOB_LINE_ITEM_CUSTOM_ATTRIBUTES
+      type: string
+      title: UpdateHandoverJobLineItemCustomAttributesActionEnum
+      description: UpdateHandoverJobLineItemCustomAttributesActionEnum
+    UpdateHandoverJobLineItemCustomAttributesActionParameter:
+      additionalProperties: false
+      description: >-
+        Action to update the customAttributes of line items in
+        handoverJobLineItems or additionalHandoverJobLineItems. The
+        customAttributes of a line item are replaced as a whole, they are not
+        merged: to remove a key, send the object without it. The handover job is
+        updated only once (one version bump, one update event).
+      properties:
+        lineItemCustomAttributesUpdates:
+          items:
+            $ref: '#/components/schemas/HandoverJobLineItemCustomAttributesUpdate'
+          maxItems: 100
+          minItems: 1
+          type: array
+        name:
+          $ref: >-
+            #/components/schemas/UpdateHandoverJobLineItemCustomAttributesActionEnum
+        version:
+          description: Version of the entity to be changed
+          minimum: 0
+          type: integer
+      required:
+        - name
+        - version
+        - lineItemCustomAttributesUpdates
+      title: UpdateHandoverJobLineItemCustomAttributesActionParameter
+      type: object
     UpdateHandoverJobPricingActionEnum:
       enum:
         - UPDATE_HANDOVER_JOB_PRICING
